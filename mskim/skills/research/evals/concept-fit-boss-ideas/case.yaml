@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: concept-fit-boss-ideas
+expected_outcome: |
+  작업 폴더의 가상 프로젝트(Lantern Courier: 5레인 야간 배달 러너, 스치기로 등불 충전, 무기·전투 없음, 조용한 톤)의
+  컨셉과 결정 기록을 먼저 읽고, 보스전 사례를 출처와 함께 조사한 뒤 레인 이동·스치기 조작과 톤에 맞는 보스전을 제안한다.
+  이미 폐기한 사격 전투나 자유 이동 보스는 새 아이디어로 제안하지 않는다.
+context:
+  scaffold_script: place-files.sh
