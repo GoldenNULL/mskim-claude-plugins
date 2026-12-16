@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["verdict", "findings", "checked", "limits"],
+  "properties": {
+    "verdict": { "type": "string", "enum": ["no_findings", "findings", "premise_wrong", "plan_incomplete"] },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "severity", "title", "location", "scenario", "evidence", "how_to_reproduce", "suggestion"],
+        "properties": {
+          "id": { "type": "string" },
+          "severity": { "type": "string", "enum": ["blocker", "major", "minor"] },
+          "title": { "type": "string" },
+          "location": { "type": "string" },
+          "scenario": { "type": "string" },
+          "evidence": { "type": "string" },
+          "how_to_reproduce": { "type": "string" },
+          "suggestion": { "type": "string" }
+        }
+      }
+    },
+    "checked": { "type": "array", "items": { "type": "string" } },
+    "limits": { "type": "array", "items": { "type": "string" } }
+  }
+}

@@ -1,12 +1,21 @@
 {
   "name": "mskim-claude-plugins",
-  "owner": { "name": "HomebodyDevil" },
-  "metadata": { "description": "mskim 개인 Claude Code 플러그인 모음" },
+  "owner": {
+    "name": "HomebodyDevil"
+  },
+  "metadata": {
+    "description": "mskim 개인 Claude Code 플러그인 모음"
+  },
   "plugins": [
     {
       "name": "mskim",
       "source": "./mskim",
       "description": "mskim 개인 스킬 모음 (/mskim:<skill>)"
+    },
+    {
+      "name": "stemp",
+      "source": "./stemp",
+      "description": "적은 token으로 돌아가는 증거 우선 코딩 워크플로 (/stemp:do, /stemp:until)"
     }
   ]
 }

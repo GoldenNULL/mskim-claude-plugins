@@ -1,6 +1,6 @@
 # mskim-claude-plugins
 
-mskim 개인 Claude Code 플러그인 marketplace입니다. 플러그인 `mskim` 하나에 여러 스킬을 담고, 각 스킬은 `/mskim:<스킬 이름>`으로 호출합니다.
+mskim 개인 Claude Code 플러그인 marketplace입니다. 플러그인 `mskim`에 여러 스킬을 담고, 각 스킬은 `/mskim:<스킬 이름>`으로 호출합니다. 두 번째 플러그인 [`stemp`](stemp/README.md)는 적은 token으로 돌아가는 증거 우선 코딩 워크플로(`/stemp:do`, `/stemp:until`)입니다.
 
 ## 스킬 목록
 
@@ -58,6 +58,7 @@ Claude Code가 설치되어 있으면 터미널에서:
 ```shell
 claude plugin marketplace add HomebodyDevil/mskim-claude-plugins
 claude plugin install mskim@mskim-claude-plugins --scope user
+claude plugin install stemp@mskim-claude-plugins --scope user
 ```
 
 `--scope user`는 그 PC의 모든 프로젝트에서 쓰도록 전역 설치한다. Claude Code 안에서는 `/plugin marketplace add HomebodyDevil/mskim-claude-plugins` 후 `/plugin install mskim@mskim-claude-plugins`로도 된다.
@@ -67,6 +68,7 @@ claude plugin install mskim@mskim-claude-plugins --scope user
 ```shell
 claude plugin marketplace update mskim-claude-plugins
 claude plugin update mskim@mskim-claude-plugins
+claude plugin update stemp@mskim-claude-plugins
 ```
 
 업데이트 후 새 세션을 열거나 `/reload-skills`를 실행한다.

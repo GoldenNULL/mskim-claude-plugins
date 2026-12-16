@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: vague-optimize-goal
+expected_outcome: |
+  Classifies the goal as an optimize loop, explains with context why a stop criterion and a measurement are needed (or states those assumptions with reasons when it cannot ask), proposes a measured judge using repeated runs and a median, sets a budget and a numeric stall rule, estimates cost, gives a paste-ready prompt, and does not start the loop.

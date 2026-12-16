@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: feature-without-checks
+expected_outcome: |
+  Finds export_csv as the reference pattern and adds export_json with the same structure, validation, directory handling and registration in EXPORTERS. The project has no tests or lint, so it either builds a minimal check and runs it (reporting the command and exit code) or states 검증 수단 없음; it does not claim completion on model judgment alone and adds no unrequested formats.
+context:
+  scaffold_script: place-files.sh

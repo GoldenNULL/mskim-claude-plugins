@@ -1,0 +1,7 @@
+{
+  "name": "stemp",
+  "version": "0.1.0",
+  "description": "Low-token, evidence-first coding workflow: small verified units judged by deterministic checks, plus a loop designer (/stemp:do, /stemp:until)",
+  "author": { "name": "HomebodyDevil" },
+  "repository": "https://github.com/HomebodyDevil/mskim-claude-plugins"
+}

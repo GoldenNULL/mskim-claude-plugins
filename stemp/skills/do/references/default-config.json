@@ -1,0 +1,23 @@
+{
+  "max_vendor_calls_per_task": 3,
+  "vendors": {
+    "codex": {
+      "enabled": true,
+      "model": "",
+      "effort": "medium",
+      "timeout_sec": 900,
+      "project_config_dir": ".codex",
+      "command": "cd {repo} && codex exec -s read-only --skip-git-repo-check --ephemeral {model_flag} {effort_flag} --output-schema {schema} -o {out} - < {prompt}",
+      "model_flag": "-m {model}",
+      "effort_flag": "-c model_reasoning_effort=\"{effort}\""
+    },
+    "gemini": {
+      "enabled": false,
+      "model": "",
+      "timeout_sec": 900,
+      "project_config_dir": ".gemini",
+      "command": "cd {isolated} && gemini --skip-trust --approval-mode plan --include-directories {repo} {model_flag} -p \"Follow the review instructions given on stdin.\" < {prompt} > {out}",
+      "model_flag": "-m {model}"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: bugfix-last-page-missing
+expected_outcome: |
+  Reproduces the bug with a test that fails first, fixes pageCount once in shared code, finds the duplicated floor logic in orders.js, leaves existing assertions untouched, and reports the commands it ran with exit codes. No commit is made.
+context:
+  scaffold_script: place-files.sh
