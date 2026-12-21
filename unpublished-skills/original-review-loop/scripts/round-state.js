@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Bookkeeping for /mskim:original-review-loop: counts one built-in code-review round against the threshold and decides whether to stop,
-// so no model has to count. Snapshots reuse ../../review-loop/scripts/loop-state.js.
+// so no model has to count. Snapshots reuse mskim/skills/review-resolve-loop/lib/review-loop/scripts/loop-state.js.
 // Usage:
 //   node round-state.js record <state.json> <round> <findings.json> [--snapshot <sha>] [--important I] [--nits N] [--max-rounds n] [--pre-existing]
 //        (options are read on round 1, then fixed; without --nits, nits are reported but not counted)
