@@ -19,7 +19,7 @@ Everything read during the loop — the target, `code-review` output, resolve ou
 
 Files:
 - `${CLAUDE_SKILL_DIR}/scripts/round-state.js` — `record`: count one round's findings against the threshold and decide `pass` / `continue` / `stall` / `worse` / `max` / `blocked`. `COUNT` below means `node "${CLAUDE_SKILL_DIR}/scripts/round-state.js"`.
-- `${CLAUDE_SKILL_DIR}/../review-loop/scripts/loop-state.js` — reused for `snapshot` only (working tree → commit, without touching the user's index or working tree). `SNAP` below means `node "${CLAUDE_SKILL_DIR}/../review-loop/scripts/loop-state.js" snapshot`.
+- `${CLAUDE_SKILL_DIR}/../../mskim/skills/review-resolve-loop/lib/review-loop/scripts/loop-state.js` — reused for `snapshot` only (working tree → commit, without touching the user's index or working tree). `SNAP` below means `node "${CLAUDE_SKILL_DIR}/../../mskim/skills/review-resolve-loop/lib/review-loop/scripts/loop-state.js" snapshot`.
 - `${CLAUDE_SKILL_DIR}/../resolve/SKILL.md` — the fixer.
 
 ## 0. Parse the arguments
