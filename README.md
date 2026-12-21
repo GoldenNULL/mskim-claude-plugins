@@ -12,6 +12,7 @@ mskim 개인 Claude Code 플러그인 marketplace입니다. 플러그인 `mskim`
 | `resolve` | `/mskim:resolve [extend \| refactor] [지침서 경로/작업 내용]` | 지침서·why·advice·review 보고서나 작업 내용을 바탕으로 실제 작업을 수행한다. `extend`는 기존 구조를 유지하고 새 단위를 추가하며, `refactor`는 필요하면 구조까지 재설계한다 |
 | `review` | `/mskim:review [대상] [reviewers=...] [vendors=codex,gemini\|none] [doc]` | 변경을 runtime·correctness·security(+필요 시 concurrency·compatibility·design) 관점으로 Claude subagent와 타 벤더 모델(Codex, Gemini 등)이 병렬 리뷰하고, validator가 모든 지적을 누락 없이 검증·통합해 보고한다 (수정은 하지 않음) |
 | `review-loop` | `/mskim:review-loop [대상] [extend \| refactor] [n=3] [major=0] [minor=2] [count-p3] [pre-existing | change-only] [fast] [vendors=...] [reviewers=...]` | review → resolve → re-review를 반복해, 남은 major(P0+P1)·minor(P2) 지적이 기준 이하가 되면 멈춘다. 최대 n라운드이고, 개선이 멈추거나 악화되거나 사용자 판단이 필요하면 일찍 멈춘다. 라운드마다 snapshot과 보고서를 남긴다 |
+| `review-resolve-loop` | `/mskim:review-resolve-loop [base=<대조군>] [compare=<비교군>] [extend \| refactor] [n=5 \| 계속] [경미=P3 \| 경미=P2] [worktree] [fetch] [test=<명령> \| test=none] [commit] [vendors=codex,...] [pre-existing \| change-only]` | 대조군·비교군 branch를 정해(없으면 질문) Claude와 별도 실행한 Codex CLI로 리뷰하고 resolve를 반복한다. 경미한 지적(기본 P3, `경미=P2`면 P2+P3)만 남으면 멈춘다. 기본 5라운드, `계속`이면 라운드 제한 없이 진행하고 개선이 멈추면 새 loop로 이어갈지 묻는다. `worktree`로 별도 작업 트리에서 실행할 수 있고, 매 라운드 테스트를 돌려 실패를 지적으로 센다. `commit`이면 라운드마다 수정을 로컬 commit한다 (`review-loop` 기반) |
 
 ## review: 벤더·모델 설정
 
